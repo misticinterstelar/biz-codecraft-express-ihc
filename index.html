@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CodeCraft Express — Automated Bug Fix &amp; Script</title>
+  <style>
+    :root { --bg:#070914; --card:#11162b; --card2:#171d38; --accent:#6366f1; --sky:#38bdf8; --gold:#facc15; --green:#22c55e; --text:#f8fafc; --muted:#94a3b8; }
+    * { box-sizing:border-box; margin:0; padding:0; }
+    body { font-family:'Segoe UI',system-ui,-apple-system,sans-serif; background:radial-gradient(circle at 20% 0%,#1b1f4a,var(--bg) 55%); color:var(--text); min-height:100vh; padding:32px 18px 72px; line-height:1.55; }
+    .wrap { max-width:980px; margin:0 auto; }
+    .topbar { display:flex; justify-content:space-between; align-items:center; gap:12px; margin-bottom:44px; flex-wrap:wrap; }
+    .brand { font-weight:800; letter-spacing:.04em; font-size:1.05rem; color:#fff; }
+    .pill { display:inline-flex; align-items:center; gap:8px; padding:6px 14px; border-radius:999px; background:rgba(56,189,248,.12); border:1px solid rgba(56,189,248,.35); color:var(--sky); font-size:13px; font-weight:600; }
+    .hero { text-align:center; max-width:760px; margin:0 auto 44px; }
+    h1 { font-size:clamp(2.1rem,5vw,3.4rem); line-height:1.1; margin:16px 0 16px; letter-spacing:-.02em; }
+    .sub { color:#cbd5e1; font-size:1.12rem; margin-bottom:26px; }
+    .hero-cta { display:flex; gap:12px; justify-content:center; flex-wrap:wrap; }
+    .tiers { display:grid; grid-template-columns:repeat(auto-fit,minmax(265px,1fr)); gap:18px; margin-bottom:42px; }
+    .card { background:rgba(17,22,43,.92); border:1px solid rgba(148,163,184,.18); border-radius:18px; padding:24px; display:flex; flex-direction:column; }
+    .card.featured { background:linear-gradient(180deg,rgba(99,102,241,.18),rgba(17,22,43,.96)); border-color:rgba(56,189,248,.55); box-shadow:0 16px 40px rgba(56,189,248,.12); }
+    .tier-tag { font-size:12px; font-weight:700; text-transform:uppercase; letter-spacing:.08em; color:var(--sky); margin-bottom:8px; }
+    .price { font-size:2.3rem; font-weight:800; color:var(--gold); margin:8px 0 14px; }
+    .perks { list-style:none; margin-bottom:22px; flex:1; color:#cbd5e1; font-size:14px; }
+    .perks li { margin:8px 0; padding-left:20px; position:relative; }
+    .perks li::before { content:'✓'; position:absolute; left:0; color:var(--green); font-weight:700; }
+    .btn { display:inline-flex; align-items:center; justify-content:center; gap:8px; padding:13px 20px; border-radius:12px; font-weight:700; text-decoration:none; border:none; cursor:pointer; font-size:15px; transition:transform .15s,opacity .15s; }
+    .btn:hover { transform:translateY(-1px); opacity:.94; }
+    .btn-pp { background:#0070ba; color:#fff; width:100%; }
+    .btn-primary { background:linear-gradient(135deg,#6366f1,#38bdf8); color:#fff; }
+    .btn-ghost { background:rgba(255,255,255,.06); color:#fff; border:1px solid rgba(148,163,184,.25); }
+    .contact-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(300px,1fr)); gap:20px; }
+    label { display:block; font-size:13px; color:var(--muted); margin:10px 0 5px; }
+    input, textarea { width:100%; padding:11px 13px; border-radius:10px; border:1px solid rgba(148,163,184,.24); background:#0a0e1d; color:#fff; font-size:14px; }
+    .ok { margin-top:12px; padding:11px 14px; border-radius:10px; background:rgba(34,197,94,.16); border:1px solid rgba(34,197,94,.45); color:#86efac; display:none; font-size:14px; }
+    footer { text-align:center; color:var(--muted); font-size:13px; margin-top:46px; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="topbar">
+      <div class="brand">CodeCraft Express</div>
+      <span class="pill">⚡ Accepting Clients · Direct PayPal Checkout</span>
+    </div>
+    <section class="hero">
+      <span class="pill">Python &amp; JS Bug Fixes</span>
+      <h1>Automated Bug Fix &amp; Script</h1>
+      <p class="sub">Quick 24-hour code fixes</p>
+      <div class="hero-cta">
+        <a class="btn btn-primary" href="#pricing">See Packages ($20 – $110)</a>
+        <a class="btn btn-ghost" href="#contact">Request Custom Quote</a>
+      </div>
+    </section>
+
+    <section class="tiers" id="pricing">
+      <div class="card">
+        <div class="tier-tag">Starter Quick-Win</div>
+        <h3>Express Kickstart</h3>
+        <div class="price">$20 <span style="font-size:14px;color:var(--muted);">USD</span></div>
+        <ul class="perks">
+          <li>Fast 24-hour delivery</li>
+          <li>Focused audit, setup, or single-page deliverable</li>
+          <li>1 revision included</li>
+          <li>Direct communication via email</li>
+        </ul>
+        <a class="btn btn-pp" href="https://www.paypal.com/paypalme/RimMoutai/20USD" target="_blank" rel="noopener">Pay $20 via PayPal</a>
+      </div>
+
+      <div class="card featured">
+        <div class="tier-tag">Most Popular</div>
+        <h3>Automated Bug Fix &amp; Script</h3>
+        <div class="price">$49 <span style="font-size:14px;color:var(--muted);">USD</span></div>
+        <ul class="perks">
+          <li>Complete production-ready delivery in 48–72h</li>
+          <li>Tailored specifically to your goals & brand</li>
+          <li>Unlimited polish revisions until launch</li>
+          <li>Direct email support (25rimmoutai@gmail.com)</li>
+        </ul>
+        <a class="btn btn-pp" href="https://www.paypal.com/paypalme/RimMoutai/49USD" target="_blank" rel="noopener">Book Now · Pay $49 via PayPal</a>
+      </div>
+
+      <div class="card">
+        <div class="tier-tag">VIP Priority Sprint</div>
+        <h3>Full Done-For-You Growth</h3>
+        <div class="price">$110 <span style="font-size:14px;color:var(--muted);">USD</span></div>
+        <ul class="perks">
+          <li>Priority same-day kickoff</li>
+          <li>Complete end-to-end build + automation & handoff</li>
+          <li>14 days of post-launch updates & support</li>
+          <li>Dedicated direct line to Rim Moutai</li>
+        </ul>
+        <a class="btn btn-pp" href="https://www.paypal.com/paypalme/RimMoutai/110USD" target="_blank" rel="noopener">Book VIP · Pay $110 via PayPal</a>
+      </div>
+    </section>
+
+    <section class="contact-grid" id="contact">
+      <div class="card">
+        <h3 style="margin-bottom:10px;">How It Works</h3>
+        <ul class="perks">
+          <li><strong>Step 1:</strong> Pick a package above or send your brief right here.</li>
+          <li><strong>Step 2:</strong> Reserve your slot via secure PayPal checkout (<strong>paypal.me/RimMoutai</strong>).</li>
+          <li><strong>Step 3:</strong> Receive a fast, clean deliverable straight to your inbox.</li>
+        </ul>
+        <p style="color:var(--muted);font-size:14px;">Questions first? Email directly: <a href="mailto:25rimmoutai@gmail.com" style="color:var(--sky);">25rimmoutai@gmail.com</a></p>
+      </div>
+
+      <div class="card">
+        <h3 style="margin-bottom:8px;">Start Your Project</h3>
+        <form id="leadForm">
+          <label>Your Name</label>
+          <input name="name" required placeholder="Alex Rivera" />
+          <label>Your Email</label>
+          <input name="email" type="email" required placeholder="alex@company.com" />
+          <label>What do you need?</label>
+          <textarea name="notes" rows="3" required placeholder="Tell us your goal, deadline, and budget..."></textarea>
+          <button class="btn btn-primary" type="submit" style="margin-top:14px;width:100%;">Send Project Brief ⚡</button>
+          <div class="ok" id="leadOk">Received! Rim will follow up from 25rimmoutai@gmail.com shortly.</div>
+        </form>
+      </div>
+    </section>
+
+    <footer>© 2026 CodeCraft Express · Contact <a href="mailto:25rimmoutai@gmail.com" style="color:var(--sky);">25rimmoutai@gmail.com</a> · Secure PayPal Checkout</footer>
+  </div>
+  <script>
+    document.getElementById('leadForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const fd = new FormData(e.target);
+      const name = fd.get('name');
+      const email = fd.get('email');
+      const notes = fd.get('notes');
+      try {
+        const r = await fetch('/api/client-lead', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            businessId: "biz_mxrkkihd_2hef",
+            businessName: "CodeCraft Express",
+            name, email, notes
+          })
+        });
+        if (r.ok) {
+          document.getElementById('leadOk').style.display = 'block';
+          e.target.reset();
+          return;
+        }
+      } catch {}
+      // Static public GitHub Pages fallback: opens direct email to Rim immediately!
+      const sub = encodeURIComponent('New Project Inquiry — ' + "CodeCraft Express");
+      const body = encodeURIComponent('Hi Rim,\n\nName: ' + name + '\nEmail: ' + email + '\n\nProject details:\n' + notes);
+      window.location.href = 'mailto:' + "25rimmoutai@gmail.com" + '?subject=' + sub + '&body=' + body;
+      document.getElementById('leadOk').style.display = 'block';
+    });
+  </script>
+</body>
+</html>
